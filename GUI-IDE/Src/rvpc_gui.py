@@ -10,11 +10,14 @@ class RVPCApp(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("RVPC Full-Featured IDE (Workspace & Multi-Tab)")
-        self.geometry("1280x800")
+        window_width = 1280
+        window_height = 800
+        screen_width = self.winfo_screenwidth()
+        screen_height = self.winfo_screenheight()
+        center_x = int(screen_width/2 - window_width / 2)
+        center_y = int(screen_height/2 - window_height / 2)
+        self.geometry(f"{window_width}x{window_height}+{center_x}+{center_y}")
         self.configure(bg="#1e1e1e")
-        
-        # Center the window on the screen
-        self.eval('tk::PlaceWindow . center')
         
         self.repo_dir = os.path.dirname(os.path.abspath(__file__))
         
@@ -110,11 +113,29 @@ class RVPCApp(tk.Tk):
         editor_top.pack(fill=tk.X, pady=(0, 0))
         
         # Tab closing and saving buttons
+        btn_close = tk.Button(editor_top, text="❌ Close This Tab (Ctrl+W)", command=self.close_current_tab, bg="#d32f2f", fg="white", font=("Segoe UI", 9, "bold"), cursor="hand2", relief=tk.FLAT)
+        btn_close.pack(side=tk.RIGHT, padx=5, pady=5)
+        
         btn_save = tk.Button(editor_top, text="💾 Save (Ctrl+S)", command=self.save_code, bg="#005a9e", fg="white", font=("Segoe UI", 9, "bold"), cursor="hand2", relief=tk.FLAT)
         btn_save.pack(side=tk.RIGHT, padx=5, pady=5)
         
-        btn_close = tk.Button(editor_top, text="❌ Close Tab (Ctrl+W)", command=self.close_current_tab, bg="#d32f2f", fg="white", font=("Segoe UI", 9, "bold"), cursor="hand2", relief=tk.FLAT)
-        btn_close.pack(side=tk.RIGHT, padx=5, pady=5)
+        wd_frame = tk.Frame(editor_top, bg="#333333")
+        wd_frame.pack(side=tk.RIGHT, padx=10, pady=5, fill=tk.X, expand=True)
+        
+        lbl_wd_prefix = tk.Label(wd_frame, text="WD:", bg="#333333", fg="#cccccc", font=("Segoe UI", 9))
+        lbl_wd_prefix.pack(side=tk.LEFT, padx=(0, 5))
+        
+        entry_frame = tk.Frame(wd_frame, bg="#333333")
+        entry_frame.pack(side=tk.LEFT, fill=tk.X, expand=True)
+        
+        self.wd_entry_var = tk.StringVar()
+        self.wd_entry = tk.Entry(entry_frame, textvariable=self.wd_entry_var, bg="#1e1e1e", fg="#cccccc", font=("Segoe UI", 9), readonlybackground="#1e1e1e", relief=tk.FLAT, state="readonly")
+        self.wd_entry.pack(side=tk.TOP, fill=tk.X, expand=True)
+        
+        style.configure("Horizontal.TScrollbar", background="#333333", troughcolor="#1e1e1e", bordercolor="#1e1e1e", arrowcolor="#cccccc", lightcolor="#333333", darkcolor="#333333")
+        wd_scroll = ttk.Scrollbar(entry_frame, orient=tk.HORIZONTAL, command=self.wd_entry.xview, style="Horizontal.TScrollbar")
+        wd_scroll.pack(side=tk.BOTTOM, fill=tk.X)
+        self.wd_entry.config(xscrollcommand=wd_scroll.set)
         
         # Notebook for Tabs
         style.configure("TNotebook", background="#1e1e1e", borderwidth=0)
@@ -123,6 +144,7 @@ class RVPCApp(tk.Tk):
         
         self.notebook = ttk.Notebook(editor_frame)
         self.notebook.pack(expand=True, fill=tk.BOTH)
+        self.notebook.bind("<<NotebookTabChanged>>", self.on_tab_changed)
         
         # ---------------- RIGHT PANEL: TERMINAL AND BUTTONS ----------------
         right_frame = tk.Frame(paned_window, bg="#1e1e1e")
@@ -139,14 +161,17 @@ class RVPCApp(tk.Tk):
         self.btn_build = tk.Button(btn_frame, text="🛠️ Build", command=lambda: self.run_command("build"), **btn_style)
         self.btn_build.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=2)
         
+        self.btn_clean = tk.Button(btn_frame, text="🗑️ Clean Build", command=lambda: self.run_command("clean"), **btn_style)
+        self.btn_clean.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=2)
+        
         flash_style = btn_style.copy()
         flash_style["bg"] = "#2e7d32"
         flash_style["activebackground"] = "#4caf50"
         self.btn_flash = tk.Button(btn_frame, text="🚀 Flash", command=lambda: self.check_connection(auto_flash=True), **flash_style)
         self.btn_flash.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=2)
         
-        self.btn_clean = tk.Button(btn_frame, text="🗑️ Clean", command=lambda: self.run_command("clean"), **btn_style)
-        self.btn_clean.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=2)
+        self.btn_clean_logs = tk.Button(right_frame, text="🧹 Clean Logs", command=self.clean_logs, **btn_style)
+        self.btn_clean_logs.pack(fill=tk.X, padx=2, pady=(0, 10))
         
         self.log_area = scrolledtext.ScrolledText(right_frame, bg="#000000", fg="#00ff00", font=("Consolas", 10), state=tk.DISABLED, relief=tk.FLAT)
         self.log_area.pack(expand=True, fill=tk.BOTH)
@@ -250,6 +275,14 @@ class RVPCApp(tk.Tk):
             return self.open_tabs[filepath][1]
         return None
 
+    def on_tab_changed(self, event):
+        filepath = self.get_active_filepath()
+        if filepath:
+            self.wd_entry_var.set(filepath)
+            self.wd_entry.xview_moveto(1.0)
+        else:
+            self.wd_entry_var.set("")
+
     def load_file(self, filepath):
         # If already open, select that tab
         if filepath in self.open_tabs:
@@ -263,13 +296,33 @@ class RVPCApp(tk.Tk):
                 
             # Create new tab
             frame = tk.Frame(self.notebook, bg="#1e1e1e")
+            
+            line_numbers = tk.Text(frame, width=4, padx=3, takefocus=0, border=0, background="#1e1e1e", foreground="#858585", font=("Consolas", 11), state="disabled")
+            line_numbers.pack(side=tk.LEFT, fill=tk.Y)
+            
             text_widget = scrolledtext.ScrolledText(frame, bg="#1e1e1e", fg="#d4d4d4", insertbackground="white", font=("Consolas", 11), undo=True, relief=tk.FLAT, bd=1, highlightthickness=1, highlightbackground="#333")
             text_widget.pack(expand=True, fill=tk.BOTH)
             text_widget.insert(tk.END, content)
             
+            def update_line_numbers(*args):
+                line_numbers.config(state="normal")
+                line_numbers.delete("1.0", tk.END)
+                lines = int(text_widget.index('end-1c').split('.')[0])
+                line_number_string = "\n".join(str(i) for i in range(1, lines + 1))
+                line_numbers.insert("1.0", line_number_string)
+                line_numbers.config(state="disabled")
+                line_numbers.yview_moveto(text_widget.yview()[0])
+            
             # Setup syntax rules
             self.configure_tags(text_widget)
-            text_widget.bind("<KeyRelease>", lambda e, tw=text_widget: self.on_key_release(e, tw))
+            text_widget.bind("<KeyRelease>", lambda e, tw=text_widget: [self.on_key_release(e, tw), update_line_numbers()])
+            text_widget.bind("<MouseWheel>", lambda e: text_widget.after(10, update_line_numbers))
+            text_widget.bind("<Configure>", lambda e: update_line_numbers())
+            if hasattr(text_widget, 'vbar'):
+                text_widget.vbar.configure(command=lambda *args: [text_widget.yview(*args), update_line_numbers()])
+            
+            # Update once initially
+            update_line_numbers()
             
             # Add to notebook and dictionaries
             tab_name = os.path.basename(filepath)
@@ -350,11 +403,17 @@ class RVPCApp(tk.Tk):
         self.log_area.see(tk.END)
         self.log_area.configure(state=tk.DISABLED)
 
+    def clean_logs(self):
+        self.log_area.configure(state=tk.NORMAL)
+        self.log_area.delete("1.0", tk.END)
+        self.log_area.configure(state=tk.DISABLED)
+
     def set_buttons_state(self, state):
         self.btn_setup.config(state=state)
         self.btn_build.config(state=state)
         self.btn_flash.config(state=state)
         self.btn_clean.config(state=state)
+        self.btn_clean_logs.config(state=state)
 
     def run_command(self, action):
         if action == "setup":
