@@ -71,3 +71,12 @@ The IDE itself relies entirely on the Python Standard Library. However, it acts 
 
 ### Legal Compliance Note
 Because these external tools are invoked externally via `subprocess` (command-line) calls and are not statically or dynamically linked into the Python source code, they are legally considered mere aggregations. This architecture ensures there are no viral license (e.g., GPL) conflicts, allowing the main IDE codebase to be safely and freely distributed under the MIT License.
+
+---
+
+## Support / Donate
+
+Enjoying this project? Instead of buying me a coffee, please consider supporting LÖSEV (Foundation for Children with Leukemia) with a donation.
+
+- [Donate to LÖSEV (English)](https://www.losev.org.tr/v6/en)
+- [Donate to LÖSEV (Direct Page — TR)](https://www.losev.org.tr/bagis)
