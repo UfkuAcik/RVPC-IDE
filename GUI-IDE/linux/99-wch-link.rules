@@ -1,0 +1,12 @@
+# udev rules for WCH-Link / WCH-LinkE and ESP32-S2 programmers on Linux
+# Install: sudo cp 99-wch-link.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# WCH-LinkE RISC-V mode (WCH-LinkRV)
+SUBSYSTEM=="usb", ATTR{idVendor}=="1a86", ATTR{idProduct}=="8010", TAG+="uaccess", GROUP="plugdev", MODE="0666"
+# WCH-LinkE ARM / CMSIS-DAP mode
+SUBSYSTEM=="usb", ATTR{idVendor}=="1a86", ATTR{idProduct}=="8012", TAG+="uaccess", GROUP="plugdev", MODE="0666"
+# WCH-LinkE IAP / Firmware Update mode
+SUBSYSTEM=="usb", ATTR{idVendor}=="4348", ATTR{idProduct}=="55e0", TAG+="uaccess", GROUP="plugdev", MODE="0666"
+# ESP32-S2 (optional ch32v003fun programmer)
+SUBSYSTEM=="usb", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="4004", TAG+="uaccess", GROUP="plugdev", MODE="0666"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="4004", TAG+="uaccess", GROUP="plugdev", MODE="0666"

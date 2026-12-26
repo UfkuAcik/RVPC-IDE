@@ -1,76 +1,71 @@
 # RVPC (Olimex Retro-Computer) IDE & Toolkit
 
-> 🚧 **STATUS: UNDER DEVELOPMENT** 🚧  
-> *Please note that this project is currently in the active development phase. Features and interfaces may be updated over time.*
-
-Welcome to my custom development environment for the **RVPC (Olimex Retro-Computer)** board based on the CH32V003 microcontroller.
-
-## Table of Contents
-- [📸 Screenshots](#-screenshots)
-- [⚡ Why Did I Build This?](#-why-did-i-build-this)
-- [✨ Features](#-features)
-- [🚀 Quick Start](#-quick-start)
-- [📖 Documentation](#-documentation)
-- [⚖️ Licenses & Dependencies](#️-licenses--dependencies)
-
----
+Welcome to **RVPC IDE v2.0**, a modern, lightweight **PySide6 (Qt6)** development environment for the **Olimex RVPC** retro-computer board based on the **CH32V003** RISC-V microcontroller.
 
 ## 📸 Screenshots
 
 ![RVPC IDE Interface](./Screenshots/IDE.png)
-*A look at the RVPC IDE, featuring the file explorer, colored code editor, and live connection monitoring.*
-
----
-
-## ⚡ Why Did I Build This?
-
-I built this project specifically to provide a **much faster, lighter, and more straightforward workflow compared to VS Code**. 
-
-Setting up VS Code with PlatformIO, installing heavy extensions, and configuring community-driven JSON files for a simple 10-cent microcontroller can be overwhelming and extremely slow. 
-
-I wanted a zero-installation, blazing-fast solution where you just double-click a file and start writing code immediately. That's why I created this standalone Python IDE.
+*RVPC IDE v2.0 showing the Matrix Rain (Animated) theme, multi-project Explorer tree, visible per-tab and breadcrumb close controls, and PlatformIO build output.*
 
 ---
 
 ## ✨ Features
 
-- **No Heavy IDEs Needed:** You don't need VS Code, Eclipse, or anything else. The entire development environment runs from a single, lightweight Python file (`rvpc_gui.py`).
-- **Built-in Colored Editor:** A custom text editor with real-time C/C++ syntax highlighting (Regex-based, requiring zero `pip` installations).
-- **Project Explorer:** A tree view on the left to easily navigate your source files and headers.
-- **Smart Connection Checker:** Before flashing, the software automatically checks if your WCH-LinkE programmer and RVPC chip are successfully connected, preventing blind errors.
-- **One-Click Flash:** Hit "Flash," and the IDE will auto-save your code, compile it using PlatformIO under the hood, and upload it to the chip in seconds.
+- **Modern Qt6 (PySide6) Interface with 9 Themes:** Includes **Dark+**, **Light**, **Matrix Rain (Animated)** (30 FPS optical-bloom Katakana digital rain with pause/resume toggle), **Cyberpunk Neon**, **Amber Retro CRT**, **Dracula**, **Nord Frost**, **Monokai Pro**, and **Oceanic Teal**. Crisp vector icons, unified toolbar styling, customizable monospace fonts with zoom (`Ctrl++` / `Ctrl+-` / `Ctrl+0`), and persistent settings/layout.
+- **Fast Multi-Tab Code Editor:** Single-pass syntax highlighting for C/C++, RISC-V Assembly (`.S`/`.s`), `platformio.ini`, JSON, and Markdown — handles large headers like `chardefs.h` (85 KB) with zero typing lag. Includes synchronized line numbers, bracket matching, smart auto-indent, `Ctrl+/` comment toggle, `Ctrl+F` / `Ctrl+H` Find & Replace, `Ctrl+G` Go to Line, always-visible `×` close buttons on every tab and breadcrumb bar, unsaved-change prompts, and exact line-ending preservation.
+- **Lazy-Loaded Multi-Project Explorer:** Each PlatformIO project sits cleanly in its own top-level root node (`PROJECTS (N)`) with open-file indicators (`●`), nested-project protection in the New Project wizard, live filename filtering, right-click file management (New File, New Folder, Rename, Delete, Copy Path, Reveal in Explorer, Set Active Project), and direct **Close Project** / **Close Open Files in Project** / **Close File** actions.
+- **Smart WCH-LinkE & CH32V003 Manager:**
+  - Supports **`wlink`** (recommended), **`minichlink`**, and **PlatformIO default** upload protocols (fixes OpenOCD crashes on WinUSB-backed probes for official Olimex demos like `Demo-VGA`).
+  - Live chip info: Probe firmware version, Chip name/ID, Flash size, UID, Read Protection, ISA, and UART COM port.
+  - One-click **Erase Flash**, **Reset**, **Halt**, **Resume**, **Unprotect**, and **ARM (`1A86:8012`) → RISC-V (`1A86:8010`)** mode switch.
+- **Build Diagnostics & Memory Telemetry:** Colorized PlatformIO output with clickable compiler links, dedicated **Problems** panel, cancel/stop button with process-tree kill, and live **RAM (2 KB)** / **Flash (16 KB)** progress bars.
+- **Integrated Serial Monitor & SDI Debug:** Built-in UART Serial Monitor (`pyserial`) with WCH-Link COM auto-detection, auto-suspend/resume during flashing, plus single-wire SDI debug output (`wlink sdi-print` / `minichlink -T`).
+- **New Project Wizard:** Ready-to-compile CH32V003 templates (`Blank`, `GPIO / LED Blink`, `Buzzer Melody`, `VGA Signal Timing Starter`).
 
 ---
 
 ## 🚀 Quick Start
 
+### Windows
 1. Clone or download this repository.
-2. Open the `GUI-IDE` folder and double-click **`Run-IDE.bat`** (Windows) or execute **`run-ide.sh`** (Mac/Linux).
-3. Use the **"Select Folder"** button to open your project (e.g., `buzzer_test`).
-4. Click **"Setup"** (only required on your very first run) to silently configure the compilers in the background.
-5. Write your code, click **"Flash"**, and enjoy!
+2. Install Python dependencies (once):
+   ```powershell
+   pip install -r GUI-IDE/requirements.txt
+   ```
+3. Double-click **`GUI-IDE/Run-IDE.bat`**. It launches silently via `pythonw.exe` with no lingering terminal window *(errors still show in a console if a dependency is missing)*.
+4. On Windows, bind **WinUSB** to WCH-LinkE Interface 0 (`1A86:8010`) using [Zadig](https://zadig.akeo.ie/).
+
+### Linux
+1. Clone or download this repository and run the setup script (creates a PEP 668-safe `.venv`, installs `PySide6`, `pyserial`, and PlatformIO, optionally installs `99-wch-link.rules` udev rules + `.desktop` launcher, and builds `minichlink` if `gcc` + `libusb-1.0` headers are installed):
+   ```bash
+   chmod +x GUI-IDE/setup-linux.sh GUI-IDE/run-ide.sh
+   ./GUI-IDE/setup-linux.sh
+   ```
+2. Launch RVPC IDE (detaches cleanly from the terminal; pass `--foreground` to see stdout):
+   ```bash
+   ./GUI-IDE/run-ide.sh
+   ```
+   *(If you prefer manual udev installation, copy `GUI-IDE/linux/99-wch-link.rules` to `/etc/udev/rules.d/` and run `sudo udevadm control --reload-rules && sudo udevadm trigger`.)*
+
+### Using the IDE
+- Use **File → Open Workspace** (or **File → New RVPC Project**) to open a project.
+- Click **Build** (`F7`), **Flash** (`F5`), or manage your CH32V003 from the **Hardware** sidebar tab.
 
 ---
 
 ## 📖 Documentation
 
-For detailed instructions on how to wire the RVPC board to the WCH-LinkE programmer safely, please refer to the [PROGRAMMING_GUIDE.md](./Project-Docs/PROGRAMMING_GUIDE.md).
-
-*(Note: The programming guide is located inside the `Project-Docs` folder).*
+For safe wiring instructions between the Olimex RVPC board and the WCH-LinkE programmer, see [PROGRAMMING_GUIDE.md](./Project-Docs/PROGRAMMING_GUIDE.md).
 
 ---
 
 ## ⚖️ Licenses & Dependencies
 
-This overall RVPC IDE & Toolkit project is open-source and released under the **MIT License**. Please see the `LICENSE` file for details.
+This project is released under the **MIT License**. See [LICENSE](./LICENSE) for details.
 
-The IDE itself relies entirely on the Python Standard Library. However, it acts as a frontend to manage the following external open-source tools:
-
-- **PlatformIO Core**: Licensed under the **Apache License 2.0**. The IDE invokes PlatformIO via standard command-line (CLI) subprocess calls for compiling the code.
-- **ch32v003fun & minichlink**: Created by CNLohr, licensed under the **MIT License**. These tools are used (via CLI invocation) to communicate with the WCH-LinkE programmer and flash the CH32V003 chip.
-
-### Legal Compliance Note
-Because these external tools are invoked externally via `subprocess` (command-line) calls and are not statically or dynamically linked into the Python source code, they are legally considered mere aggregations. This architecture ensures there are no viral license (e.g., GPL) conflicts, allowing the main IDE codebase to be safely and freely distributed under the MIT License.
+- **PySide6 (Qt for Python)** & **pyserial**: Used for the GUI and UART Serial Monitor (`pip install -r GUI-IDE/requirements.txt`).
+- **PlatformIO Core** (Apache 2.0): Invoked via CLI subprocess for compiling CH32V003 projects.
+- **wlink** & **minichlink** (MIT): Invoked via CLI subprocess to communicate with the WCH-LinkE programmer and CH32V003 MCU.
 
 ---
 
