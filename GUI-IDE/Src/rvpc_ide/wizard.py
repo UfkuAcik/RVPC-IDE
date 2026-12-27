@@ -215,7 +215,7 @@ def generate_project(
     ini_content = (
         "; PlatformIO Project Configuration File for Olimex RVPC (CH32V003)\n\n"
         f"[env:{env_name}]\n"
-        "platform = ch32v\n"
+        "platform = https://github.com/Community-PIO-CH32V/platform-ch32v.git\n"
         "board = genericCH32V003J4M6\n"
         "framework = noneos-sdk\n"
         f"upload_protocol = {upload_protocol}\n"

@@ -33,13 +33,20 @@ def resolve_tools() -> ToolPaths:
     home = Path.home()
     pio_pkgs = home / ".platformio" / "packages"
     exe_ext = ".exe" if os.name == "nt" else ""
+    py_bin_dir = Path(sys.executable).resolve().parent
 
-    pio_bin = shutil.which("pio") or shutil.which("platformio")
+    # Prefer PlatformIO installed inside the active Python/.venv environment first
+    pio_bin = None
+    for cand in (py_bin_dir / f"pio{exe_ext}", py_bin_dir / f"platformio{exe_ext}"):
+        if cand.is_file() and (os.name == "nt" or os.access(cand, os.X_OK)):
+            pio_bin = str(cand)
+            break
+    if not pio_bin:
+        pio_bin = shutil.which("pio") or shutil.which("platformio")
     if not pio_bin and os.name != "nt":
         for cand in (
             home / ".local" / "bin" / "pio",
             home / ".platformio" / "penv" / "bin" / "pio",
-            Path(sys.executable).resolve().parent / "pio",
         ):
             if cand.is_file() and os.access(cand, os.X_OK):
                 pio_bin = str(cand)

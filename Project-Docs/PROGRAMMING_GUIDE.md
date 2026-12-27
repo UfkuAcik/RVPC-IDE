@@ -40,10 +40,7 @@ The WCH-LinkE supports two USB modes. **RVPC IDE requires RISC-V mode (`1A86:801
 | **ARM (`WCH CMSIS-DAP`)** | `1A86:8012` | Solid On | ❌ No |
 
 ### Windows Setup
-1. **Install Python dependencies** (once):
-   ```powershell
-   pip install -r GUI-IDE/requirements.txt
-   ```
+1. **Launch `GUI-IDE/Run-IDE.bat`** — on first run, it automatically creates `GUI-IDE\.venv` and installs `PySide6`, `pyserial`, `PlatformIO`, and the `CH32V` platform. Subsequent runs launch silently via `pythonw.exe` with no console window.
 2. **Switch to RISC-V mode** (if your probe is in ARM mode `1A86:8012`):
    - **Option A (Hardware):** Unplug the WCH-LinkE, hold down the **`ModeS`** button, plug it back into USB, then release the button.
    - **Option B (Software — no case opening):** Install WinUSB on `WCH CMSIS-DAP (Interface 0)` using Zadig, open RVPC IDE's **Hardware** tab, and click **Switch ARM → RISC-V** *(or use WCH-LinkUtility)*.

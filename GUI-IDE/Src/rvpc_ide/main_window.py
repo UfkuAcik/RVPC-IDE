@@ -780,10 +780,17 @@ class MainWindow(QMainWindow):
                 self.editor.open_file(main_c)
             self.output_panel.append_line(f"Created project: {proj}", "success")
 
+    # ---------------- Tool refresh ----------------
+    def refresh_tools(self) -> None:
+        self.tools = resolve_tools()
+        if hasattr(self, "sdi_panel"):
+            self.sdi_panel._tools = self.tools
+
     # ---------------- Hardware probing ----------------
     def check_connection(self) -> None:
         if self._probe_worker is not None and self._probe_worker.isRunning():
             return
+        self.refresh_tools()
         self.hardware_panel.set_checking()
         self.btn_hw_pill.setText("● Checking...")
         p = self._palette
@@ -943,6 +950,7 @@ class MainWindow(QMainWindow):
     def action_chip(self, action: str) -> None:
         if self.runner.is_running():
             return
+        self.refresh_tools()
         if action == "erase":
             ans = QMessageBox.question(
                 self,
@@ -953,16 +961,32 @@ class MainWindow(QMainWindow):
             )
             if ans != QMessageBox.StandardButton.Yes:
                 return
-        if not self.tools.wlink_exe:
-            QMessageBox.warning(self, "wlink Missing", "wlink executable was not found in PlatformIO packages.")
+        cwd = self._active_project_dir or os.getcwd()
+        if self.tools.wlink_exe:
+            step = TaskStep(
+                program=self.tools.wlink_exe,
+                args=[action],
+                cwd=cwd,
+                label=f"wlink {action}",
+            )
+        elif self.tools.minichlink_exe and action in ("erase", "reset", "halt", "resume"):
+            mc_flag = {"erase": "-E", "reset": "-b", "halt": "-a", "resume": "-e"}[action]
+            step = TaskStep(
+                program=self.tools.minichlink_exe,
+                args=[mc_flag],
+                cwd=cwd,
+                label=f"minichlink {action}",
+                minichlink_watchdog=True,
+            )
+        else:
+            QMessageBox.warning(
+                self,
+                "Programmer Tool Missing",
+                "Neither wlink nor minichlink was found.\n"
+                "Run Build once to download PlatformIO's WCH toolchain (including wlink).",
+            )
             return
         self.bottom_tabs.setCurrentWidget(self.output_panel)
-        step = TaskStep(
-            program=self.tools.wlink_exe,
-            args=[action],
-            cwd=self._active_project_dir or os.getcwd(),
-            label=f"wlink {action}",
-        )
         self.runner.run_steps(f"Chip Action: {action.capitalize()}", [step])
 
     def action_setup_pio(self) -> None:
@@ -983,6 +1007,7 @@ class MainWindow(QMainWindow):
 
     def _on_task_finished(self, success: bool, _code: int, elapsed: float, label: str) -> None:
         self._set_busy(False)
+        self.refresh_tools()
         state = "Succeeded" if success else "Failed"
         self.output_panel.set_status(f"{label} — {state} ({elapsed:.2f}s)")
         self.serial_panel.resume_after_flash()

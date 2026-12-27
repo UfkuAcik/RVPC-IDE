@@ -1,12 +1,24 @@
-# RVPC (Olimex Retro-Computer) IDE & Toolkit
+# RVPC IDE — Dedicated Studio for the Olimex RVPC (CH32V003)
 
-Welcome to **RVPC IDE v2.0**, a modern, lightweight **PySide6 (Qt6)** development environment for the **Olimex RVPC** retro-computer board based on the **CH32V003** RISC-V microcontroller.
+A fast, focused, all-in-one **PySide6 (Qt6)** desktop IDE built **exclusively for the Olimex RVPC** retro-computer (`CH32V003` RISC-V microcontroller).
+
+## 💡 Why RVPC IDE?
+
+Programming the Olimex RVPC inside **VS Code** quickly becomes frustrating:
+
+- **Bloated & slow to launch:** Spinning up VS Code with heavy embedded extensions just to tweak a 16 KB microcontroller program wastes time and memory.
+- **Visually cluttered with unrelated work:** Your RVPC firmware sits side-by-side in the same editor, extensions list, and recent projects as your web, Python, or day-job repositories.
+- **Painful manual toolchain setup:** Normally you have to install VS Code, PlatformIO extensions, WCH RISC-V platforms, `wlink`/`minichlink`, and serial monitors separately before writing your first line of code.
+
+**RVPC IDE solves all of that.** It gives you a **clean, sophisticated, dedicated workspace solely for the Olimex RVPC** that opens in a flash and bundles everything under one roof — code editor, multi-project explorer, PlatformIO compiler, WCH-LinkE flasher & chip controls, RAM/Flash telemetry, UART Serial Monitor, SDI Debug, and 9 themes.
+
+**Just clone and run:** on first launch, **`Run-IDE.bat`** (Windows) or **`./run-ide.sh`** (Linux) **automatically creates an isolated `.venv` and installs every required library (`PySide6`, `pyserial`, `PlatformIO`, and the `CH32V` platform)** with zero manual `pip` juggling.
 
 ## Table of Contents
 - [Screenshots](#-screenshots)
 - [Features](#-features)
 - [Keyboard Shortcuts](#-keyboard-shortcuts)
-- [Quick Start](#-quick-start)
+- [Quick Start (Clone & Run)](#-quick-start)
 - [Documentation](#-documentation)
 - [Licenses & Dependencies](#️-licenses--dependencies)
 
@@ -25,6 +37,7 @@ Welcome to **RVPC IDE v2.0**, a modern, lightweight **PySide6 (Qt6)** developmen
 
 ## ✨ Features
 
+- **Zero-Friction Auto-Setup:** First run automatically creates `GUI-IDE/.venv` and installs `PySide6`, `pyserial`, `PlatformIO Core`, and the `platform-ch32v` toolchain — subsequent launches are instant and silent.
 - **Modern Qt6 (PySide6) Interface with 9 Themes:** Includes **Dark+**, **Light**, **Matrix Rain (Animated)** *(30 FPS optical-bloom Katakana digital rain with pause/resume toggle)*, **Cyberpunk Neon**, **Amber Retro CRT**, **Dracula**, **Nord Frost**, **Monokai Pro**, and **Oceanic Teal**. Crisp vector icons, unified toolbar styling, customizable monospace fonts with zoom (`Ctrl++` / `Ctrl+-` / `Ctrl+0`), and persistent settings/layout.
 - **Fast Multi-Tab Code Editor:** Single-pass syntax highlighting for C/C++, RISC-V Assembly (`.S`/`.s`), `platformio.ini`, JSON, and Markdown — handles large headers like `chardefs.h` (85 KB) with zero typing lag. Includes synchronized line numbers, bracket matching, smart auto-indent, `Ctrl+/` comment toggle, `Ctrl+F` / `Ctrl+H` Find & Replace, `Ctrl+G` Go to Line, always-visible `×` close buttons on every tab and breadcrumb bar, unsaved-change prompts, and exact line-ending preservation.
 - **Lazy-Loaded Multi-Project Explorer:** Each PlatformIO project sits cleanly in its own top-level root node (`PROJECTS (N)`) with open-file indicators (`●`), nested-project protection in the New Project wizard, live filename filtering, right-click file management (`New File`, `New Folder`, `Rename`, `Delete`, `Copy Path`, `Reveal in Explorer`, `Set as Active Project`), and direct **`Close Project`** / **`Close Open Files in Project`** / **`Close File`** actions.
@@ -34,7 +47,7 @@ Welcome to **RVPC IDE v2.0**, a modern, lightweight **PySide6 (Qt6)** developmen
   - One-click **Erase Flash**, **Reset**, **Halt**, **Resume**, **Unprotect**, and **ARM (`1A86:8012`) → RISC-V (`1A86:8010`)** mode switch.
 - **Build Diagnostics & Memory Telemetry:** Colorized PlatformIO output with clickable compiler links, dedicated **Problems** panel, cancel/stop button with process-tree kill, and live **RAM (2 KB)** / **Flash (16 KB)** progress bars.
 - **Integrated Serial Monitor & SDI Debug:** Built-in UART Serial Monitor (`pyserial`) with WCH-Link COM auto-detection, auto-suspend/resume during flashing, plus single-wire SDI debug output (`wlink sdi-print` / `minichlink -T`).
-- **New Project Wizard:** Ready-to-compile CH32V003 templates (`Blank CH32V003`, `GPIO / LED Blink`, `Buzzer Melody`, `VGA Signal Timing Starter`).
+- **New Project Wizard:** Ready-to-compile CH32V003 templates (`Blank CH32V003`, `GPIO / LED Blink`, `Buzzer Melody`, `VGA Signal Timing Starter`) configured with the full `platform-ch32v` Git URL so projects compile cleanly on any machine.
 
 ---
 
@@ -58,30 +71,24 @@ Welcome to **RVPC IDE v2.0**, a modern, lightweight **PySide6 (Qt6)** developmen
 
 ## 🚀 Quick Start
 
+> **Only prerequisite:** **Python 3.9+** *(with `python3-venv` on Debian/Ubuntu)*. Everything else installs automatically on first launch.
+
 ### Windows
 1. Clone or download this repository.
-2. Install Python dependencies (once):
-   ```powershell
-   pip install -r GUI-IDE/requirements.txt
-   ```
-3. Double-click **`GUI-IDE/Run-IDE.bat`**. It launches silently via `pythonw.exe` with no lingering terminal window *(errors still show in a console if a dependency is missing)*.
-4. On Windows, bind **WinUSB** to WCH-LinkE Interface 0 (`1A86:8010`) using [Zadig](https://zadig.akeo.ie/).
+2. Double-click **`GUI-IDE/Run-IDE.bat`**.
+   - **First run:** automatically creates `GUI-IDE\.venv`, installs `PySide6`, `pyserial`, `PlatformIO`, and the `CH32V` platform, then launches the IDE.
+   - **Every run after:** opens **instantly and silently** via `pythonw.exe` with no lingering terminal window.
+3. One-time USB driver step: bind **WinUSB** to WCH-LinkE **Interface 0** (`1A86:8010`) using [Zadig](https://zadig.akeo.ie/). *(See the [Programming Guide](./Project-Docs/PROGRAMMING_GUIDE.md) if your probe is still in ARM mode `1A86:8012`.)*
 
 ### Linux
-1. Clone or download this repository and run the setup script (creates a PEP 668-safe `.venv`, installs `PySide6`, `pyserial`, and PlatformIO, optionally installs `99-wch-link.rules` udev rules + `.desktop` launcher, and builds `minichlink` if `gcc` + `libusb-1.0` headers are installed):
-   ```bash
-   chmod +x GUI-IDE/setup-linux.sh GUI-IDE/run-ide.sh
-   ./GUI-IDE/setup-linux.sh
-   ```
-2. Launch RVPC IDE (detaches cleanly from the terminal; pass `--foreground` to see stdout):
-   ```bash
-   ./GUI-IDE/run-ide.sh
-   ```
-   *(If you prefer manual udev installation, copy `GUI-IDE/linux/99-wch-link.rules` to `/etc/udev/rules.d/` and run `sudo udevadm control --reload-rules && sudo udevadm trigger`.)*
+1. Clone or download this repository.
+2. Run either:
+   - **`./GUI-IDE/setup-linux.sh`** *(recommended once)* — creates `.venv`, installs all Python deps + `CH32V` platform, installs `99-wch-link.rules` udev rules for non-root USB access, adds an application menu `.desktop` entry, and builds native `minichlink` if `gcc` + `libusb-1.0` headers are installed.
+   - Or directly **`./GUI-IDE/run-ide.sh`** — auto-bootstraps `.venv`, dependencies, and `CH32V` platform on first run, then detaches cleanly from the terminal *(pass `--foreground` for console logs)*.
 
-### Using the IDE
-- Use **File → Open Workspace** (or **File → New RVPC Project**) to open a project.
-- Click **Build** (`F7`), **Flash** (`F5`), or manage your CH32V003 from the **Hardware** sidebar tab.
+### Start Coding
+- Click **File → New RVPC Project** (`Ctrl+Shift+N`) to spin up a fresh project from a template, or **File → Open Workspace** to open an existing Olimex demo (like `Demo-VGA`).
+- Hit **Build** (`F7`) or **Flash** (`F5`).
 
 ---
 
@@ -95,9 +102,9 @@ For complete wiring instructions, WCH-LinkE RISC-V mode & driver setup, pinout r
 
 This project is released under the **MIT License**. See [LICENSE](./LICENSE) for details.
 
-- **PySide6 (Qt for Python)** & **pyserial**: Used for the GUI and UART Serial Monitor (`pip install -r GUI-IDE/requirements.txt`).
-- **PlatformIO Core** (Apache 2.0): Invoked via CLI subprocess for compiling CH32V003 projects.
-- **wlink** & **minichlink** (MIT): Invoked via CLI subprocess to communicate with the WCH-LinkE programmer and CH32V003 MCU.
+- **PySide6 (Qt for Python)** & **pyserial**: GUI and UART Serial Monitor (auto-installed into `GUI-IDE/.venv` from `requirements.txt`).
+- **PlatformIO Core** (Apache 2.0): Auto-installed and invoked via CLI subprocess for compiling CH32V003 projects.
+- **wlink** & **minichlink** (MIT): Used via CLI subprocess to communicate with the WCH-LinkE programmer and CH32V003 MCU.
 
 ---
 
