@@ -77,12 +77,12 @@ Programming the Olimex RVPC inside **VS Code** quickly becomes frustrating:
     <tr>
       <td align="center"><b>5V DC Barrel Adapter</b></td>
       <td align="center"><b><code>PWR_JACK1</code> (<code>5V DC</code>)</b></td>
-      <td align="center">Always power the RVPC via its barrel jack</td>
+      <td align="center">Externally connected</td>
     </tr>
   </tbody>
 </table>
 
-<sub>Always power the Olimex RVPC via its <b>5V DC barrel jack (<code>PWR_JACK1</code>)</b> and connect <b>only <code>SWDIO</code> and <code>GND</code></b> from the WCH-LinkE (in <b>RISC-V mode <code>1A86:8010</code></b>).</sub>
+<sub>Power via <b>5V DC barrel jack (<code>PWR_JACK1</code>)</b> and connect <b>only <code>SWDIO</code> and <code>GND</code></b> from the WCH-LinkE (in <b>RISC-V mode <code>1A86:8010</code></b>).</sub>
 
 </div>
 

@@ -18,9 +18,9 @@ You will need the **Olimex RVPC board** and a **WCH-LinkE** programmer/debugger.
 |---|---|---|
 | WCH-LinkE `SWDIO` | `PGM` (`PD1`) | Single-wire debug/programming line (SDI) |
 | WCH-LinkE `GND` | `GND` | Common ground reference (required) |
-| 5V DC Barrel Adapter | `PWR_JACK1` (`5V DC`) | Always power the RVPC via its 5V DC barrel jack |
+| 5V DC Barrel Adapter | `PWR_JACK1` (`5V DC`) | Externally connected |
 
-> **Note:** Connect **only `SWDIO` and `GND`** from the WCH-LinkE and always power the Olimex RVPC from its **5V DC barrel jack (`PWR_JACK1`)**. There is no need to unplug the PS/2 keyboard while flashing.
+> **Note:** Connect **only `SWDIO` and `GND`** from the WCH-LinkE and power the Olimex RVPC from its **5V DC barrel jack (`PWR_JACK1`)**. There is no need to unplug the PS/2 keyboard while flashing.
 
 ---
 

@@ -82,7 +82,7 @@
   <!-- ==================== EXTERNAL 5V DC BARREL ADAPTER ==================== -->
   <rect x="352" y="230" width="184" height="38" rx="8" fill="#261f12" stroke="#f0b429" stroke-width="1.8"/>
   <text x="444" y="248" text-anchor="middle" fill="#f2cc60" font-size="11.5" font-weight="700">5V DC Barrel Adapter</text>
-  <text x="444" y="261" text-anchor="middle" fill="#c9a84c" font-size="9.5">Always powered externally</text>
+  <text x="444" y="261" text-anchor="middle" fill="#c9a84c" font-size="9.5">Externally connected</text>
 
   <!-- Solid amber power line: 5V DC Barrel Adapter -> PWR_JACK1 -->
   <path d="M 536 249 L 560 249 Q 570 249 570 259 L 570 282 Q 570 296 584 296 L 739 296 Q 753 296 753 282 L 753 264"
@@ -101,5 +101,5 @@
 
   <!-- ==================== FOOTER INFO BAR ==================== -->
   <rect x="44" y="328" width="812" height="32" rx="8" fill="#132230" stroke="#2d5b88" stroke-width="1.2"/>
-  <text x="450" y="348" text-anchor="middle" fill="#9ecbff" font-size="11.2" font-weight="600">Always power the Olimex RVPC via its 5V DC barrel jack (PWR_JACK1)  •  Connect only SWDIO and GND from WCH-LinkE</text>
+  <text x="450" y="348" text-anchor="middle" fill="#9ecbff" font-size="11.2" font-weight="600">Power via 5V DC barrel jack (PWR_JACK1)  •  Connect only SWDIO and GND from WCH-LinkE</text>
 </svg>
