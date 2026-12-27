@@ -10,17 +10,17 @@ You will need the **Olimex RVPC board** and a **WCH-LinkE** programmer/debugger.
 
 ### Pin Connections
 
-![WCH-LinkE to Olimex RVPC Wiring Diagram](../Screenshots/wch-linke-rvpc-wiring.svg)
+<div align="center">
+<img src="../Screenshots/wch-linke-rvpc-wiring.svg" width="840" alt="WCH-LinkE to Olimex RVPC Wiring Diagram" />
+</div>
 
-| WCH-LinkE | Olimex RVPC | Notes |
+| Source | Olimex RVPC | Notes |
 |---|---|---|
-| `SWDIO` | `PGM` (`PD1`) | Single-wire debug/programming line (SDI) |
-| `GND` | `GND` | Common ground reference (required) |
-| `5V` *(optional)* | `PWR_JACK1` (`5V DC`) | **Only** if no external 5V barrel adapter is connected |
+| WCH-LinkE `SWDIO` | `PGM` (`PD1`) | Single-wire debug/programming line (SDI) |
+| WCH-LinkE `GND` | `GND` | Common ground reference (required) |
+| 5V DC Barrel Adapter | `PWR_JACK1` (`5V DC`) | Always power the RVPC via its 5V DC barrel jack |
 
-> **Important Warnings**
-> - **Unplug your PS/2 keyboard** while programming — the `PGM` (`PD1`) pin is shared with the keyboard interface.
-> - **Do not double-power the board** — use either the 5V DC barrel adapter *or* the WCH-LinkE `5V` pin, not both at the same time.
+> **Note:** Connect **only `SWDIO` and `GND`** from the WCH-LinkE and always power the Olimex RVPC from its **5V DC barrel jack (`PWR_JACK1`)**. There is no need to unplug the PS/2 keyboard while flashing.
 
 ---
 
@@ -99,7 +99,7 @@ sudo usermod -aG dialout,plugdev "$USER"
 
 | Function | CH32V003 Pin | Notes |
 |---|---|---|
-| Programming / SDI (`PGM`) | `PD1` | Shared with PS/2 keyboard — unplug keyboard when flashing |
+| Programming / SDI (`PGM`) | `PD1` | Single-wire debug/programming pin |
 | Piezo Buzzer | `PC4` | Push-pull output (`GPIO_Mode_Out_PP`) |
 | VGA Data | `PC2` | SPI/timer video output |
 | VGA HSYNC | `PC1` | Horizontal sync |
@@ -121,7 +121,7 @@ sudo usermod -aG dialout,plugdev "$USER"
 | `ARM Mode (1A86:8012)` | Probe is in CMSIS-DAP mode | Use **Switch ARM → RISC-V** in the **Hardware** tab, or hold **`ModeS`** while re-plugging USB. |
 | `WinUSB Driver Missing` (Code 28) | Windows has no driver for `1A86:8010` Interface 0 | Use **Zadig** → `Options → List All Devices` → `WCH-Link (Interface 0)` → install **`WinUSB`**. |
 | `USB Permission Denied` (Linux) | Missing udev rule | Run `./GUI-IDE/setup-linux.sh` or copy `GUI-IDE/linux/99-wch-link.rules` to `/etc/udev/rules.d/` and re-plug. |
-| `No Target Chip` | Probe OK, CH32V003 not responding | Verify `SWDIO → PGM`, `GND → GND`, 5V power, and **unplug any PS/2 keyboard**. |
+| `No Target Chip` | Probe OK, CH32V003 not responding | Verify `SWDIO → PGM`, `GND → GND`, and 5V DC barrel jack power (`PWR_JACK1`). |
 | Upload crashes with OpenOCD (`-1073741819`) | `platformio.ini` defaults to `wch-link` (OpenOCD) on WinUSB | Switch **Upload** protocol dropdown in the toolbar to **`wlink`**. |
 | Buzzer won't stop beeping | Test firmware running in flash | Click **Erase** in the toolbar (or **Hardware → Erase Flash**). |
 

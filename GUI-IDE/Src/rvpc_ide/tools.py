@@ -516,7 +516,7 @@ def probe_hardware(tools: ToolPaths) -> HardwareStatus:
                 status.summary = "No Target Chip"
                 status.detail = (
                     "WCH-LinkE detected in RISC-V mode, but CH32V003 did not respond. "
-                    "Check SWDIO->PGM, GND, 5V power, and unplug any PS/2 keyboard."
+                    "Check SWDIO->PGM, GND, and 5V DC barrel jack power."
                 )
                 return status
         except subprocess.TimeoutExpired:
@@ -583,7 +583,7 @@ def probe_hardware(tools: ToolPaths) -> HardwareStatus:
         status.summary = "No Target Chip"
         status.detail = (
             "WCH-LinkE (1A86:8010) is ready, but CH32V003 did not respond. "
-            "Check SWDIO->PGM, GND, 5V power, and unplug any PS/2 keyboard."
+            "Check SWDIO->PGM, GND, and 5V DC barrel jack power."
         )
         return status
 

@@ -10,7 +10,7 @@ Programming the Olimex RVPC inside **VS Code** quickly becomes frustrating:
 - **Visually cluttered with unrelated work:** Your RVPC firmware sits side-by-side in the same editor, extensions list, and recent projects as your web, Python, or day-job repositories.
 - **Painful manual toolchain setup:** Normally you have to install VS Code, PlatformIO extensions, WCH RISC-V platforms, `wlink`/`minichlink`, and serial monitors separately before writing your first line of code.
 
-**RVPC IDE solves all of that.** It gives you a **clean, sophisticated, dedicated workspace solely for the Olimex RVPC** that opens in a flash and bundles everything under one roof — code editor, multi-project explorer, PlatformIO compiler, WCH-LinkE flasher & chip controls, RAM/Flash telemetry, UART Serial Monitor, SDI Debug, and 9 themes.
+**RVPC IDE solves all of that.** It gives you a **clean, sophisticated, dedicated workspace solely for the Olimex RVPC** that opens in a flash and bundles everything under one roof — code editor, multi-project explorer, PlatformIO compiler, WCH-LinkE `wlink`/`minichlink` flasher & chip controls, RAM/Flash telemetry, UART Serial Monitor, SDI Debug, and 9 themes.
 
 **Just clone and run:** on first launch, **`Run-IDE.bat`** (Windows) or **`./run-ide.sh`** (Linux) **automatically creates an isolated `.venv` and installs every required library (`PySide6`, `pyserial`, `PlatformIO`, and the `CH32V` platform)** with zero manual `pip` juggling.
 
@@ -27,46 +27,88 @@ Programming the Olimex RVPC inside **VS Code** quickly becomes frustrating:
 
 ## 🔌 Hardware & Wiring
 
+<div align="center">
+
 <table>
   <tr>
     <td width="270" align="center">
       <img src="./Screenshots/olimex-rvpc-board.jpg" width="240" alt="Olimex RVPC Board" /><br/>
       <sub><b>Olimex RVPC (CH32V003)</b><br/>Photo: Olimex Ltd (CC BY-SA 4.0)</sub>
     </td>
-    <td>
+    <td align="left">
       <b>Target Board Specs</b>
       <ul>
         <li><b>MCU:</b> WCH CH32V003 (32-bit RISC-V, 48 MHz)</li>
         <li><b>Memory:</b> 16 KB Flash • 2 KB SRAM</li>
         <li><b>Outputs:</b> VGA (DB-15), Piezo Buzzer (<code>PC4</code>)</li>
-        <li><b>Input:</b> PS/2 Keyboard (shares <code>PD1</code> with <code>PGM</code>)</li>
-        <li><b>Power:</b> 5V DC Only (<code>PWR_JACK1</code>)</li>
+        <li><b>Input:</b> PS/2 Keyboard</li>
+        <li><b>Power:</b> 5V DC Barrel Jack (<code>PWR_JACK1</code>)</li>
         <li><b>Programmer:</b> WCH-LinkE in <b>RISC-V mode</b> (<code>1A86:8010</code>)</li>
       </ul>
     </td>
   </tr>
 </table>
 
-![WCH-LinkE to Olimex RVPC Wiring Diagram](./Screenshots/wch-linke-rvpc-wiring.svg)
+<br/>
 
-| WCH-LinkE Pin | Olimex RVPC Pin | Required? | Notes |
-|---|---|---|---|
-| **`SWDIO`** | **`PGM`** (`PD1`) | ✅ Yes | Single-wire debug/programming (SDI) |
-| **`GND`** | **`GND`** | ✅ Yes | Common ground reference |
-| **`5V`** | **`PWR_JACK1`** (`5V DC`) | Optional | **Only** if no external 5V DC adapter is plugged in |
+<img src="./Screenshots/wch-linke-rvpc-wiring.svg" width="880" alt="WCH-LinkE to Olimex RVPC Wiring Diagram" />
 
-> **Before flashing:** Unplug the **PS/2 keyboard** (`PD1` is shared with `PGM`), keep the WCH-LinkE in **RISC-V mode (`1A86:8010`)**, and **never double-power** the board from both a 5V DC adapter and the WCH-LinkE `5V` pin.
+<br/><br/>
+
+<table>
+  <thead>
+    <tr>
+      <th align="center">Source</th>
+      <th align="center">Olimex RVPC Pin</th>
+      <th align="center">Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><b>WCH-LinkE <code>SWDIO</code></b></td>
+      <td align="center"><b><code>PGM</code> (<code>PD1</code>)</b></td>
+      <td align="center">Single-wire debug/programming (SDI)</td>
+    </tr>
+    <tr>
+      <td align="center"><b>WCH-LinkE <code>GND</code></b></td>
+      <td align="center"><b><code>GND</code></b></td>
+      <td align="center">Common ground reference</td>
+    </tr>
+    <tr>
+      <td align="center"><b>5V DC Barrel Adapter</b></td>
+      <td align="center"><b><code>PWR_JACK1</code> (<code>5V DC</code>)</b></td>
+      <td align="center">Always power the RVPC via its barrel jack</td>
+    </tr>
+  </tbody>
+</table>
+
+<sub>Always power the Olimex RVPC via its <b>5V DC barrel jack (<code>PWR_JACK1</code>)</b> and connect <b>only <code>SWDIO</code> and <code>GND</code></b> from the WCH-LinkE (in <b>RISC-V mode <code>1A86:8010</code></b>).</sub>
+
+</div>
 
 ---
 
 ## 📸 Screenshots
 
-![RVPC IDE v2.0 — Dark+ Theme](./Screenshots/IDE-v2-dark.png)
-*RVPC IDE v2.0 in Dark+ theme: multi-project Explorer tree with open-file indicators (`●`), visible per-tab and breadcrumb close buttons (`×`), synchronized line numbers, live WCH-LinkE status pill, and colorized PlatformIO build output.*
+<div align="center">
 
-| Matrix Rain (Animated) + Hardware Panel | Amber Retro CRT |
-|---|---|
-| ![RVPC IDE — Matrix Rain Theme](./Screenshots/IDE-v2-matrix.png) | ![RVPC IDE — Amber Retro CRT Theme](./Screenshots/IDE-v2-amber.png) |
+<img src="./Screenshots/IDE-v2-dark.png" width="900" alt="RVPC IDE v2.0 — Dark+ Theme" /><br/>
+<sub><i>RVPC IDE v2.0 in Dark+ theme: multi-project Explorer tree with open-file indicators (<code>●</code>), visible per-tab and breadcrumb close buttons (<code>×</code>), synchronized line numbers, live WCH-LinkE status pill, and colorized PlatformIO build output.</i></sub>
+
+<br/><br/>
+
+<table>
+  <tr>
+    <th align="center">Matrix Rain (Animated) + Hardware Panel</th>
+    <th align="center">Amber Retro CRT</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="./Screenshots/IDE-v2-matrix.png" width="440" alt="RVPC IDE — Matrix Rain Theme" /></td>
+    <td align="center"><img src="./Screenshots/IDE-v2-amber.png" width="440" alt="RVPC IDE — Amber Retro CRT Theme" /></td>
+  </tr>
+</table>
+
+</div>
 
 ---
 
@@ -88,19 +130,31 @@ Programming the Olimex RVPC inside **VS Code** quickly becomes frustrating:
 
 ## ⌨️ Keyboard Shortcuts
 
-| Shortcut | Action |
-|---|---|
-| `F7` | Build active project |
-| `F5` | Verify connection, build & flash |
-| `Shift+F5` | Stop running build/flash task |
-| `Ctrl+S` / `Ctrl+Shift+S` | Save file / Save all |
-| `Ctrl+W` | Close active file tab |
-| `Ctrl+Shift+N` | New RVPC project wizard |
-| `Ctrl+F` / `Ctrl+H` | Find / Replace |
-| `Ctrl+G` | Go to line |
-| `Ctrl+/` | Toggle line comment |
-| `Ctrl+B` / `Ctrl+J` | Toggle sidebar / bottom panel |
-| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Zoom editor in / out / reset |
+<div align="center">
+
+<table>
+  <thead>
+    <tr>
+      <th align="center">Shortcut</th>
+      <th align="center">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="center"><code>F7</code></td><td align="center">Build active project</td></tr>
+    <tr><td align="center"><code>F5</code></td><td align="center">Verify connection, build &amp; flash</td></tr>
+    <tr><td align="center"><code>Shift+F5</code></td><td align="center">Stop running build/flash task</td></tr>
+    <tr><td align="center"><code>Ctrl+S</code> / <code>Ctrl+Shift+S</code></td><td align="center">Save file / Save all</td></tr>
+    <tr><td align="center"><code>Ctrl+W</code></td><td align="center">Close active file tab</td></tr>
+    <tr><td align="center"><code>Ctrl+Shift+N</code></td><td align="center">New RVPC project wizard</td></tr>
+    <tr><td align="center"><code>Ctrl+F</code> / <code>Ctrl+H</code></td><td align="center">Find / Replace</td></tr>
+    <tr><td align="center"><code>Ctrl+G</code></td><td align="center">Go to line</td></tr>
+    <tr><td align="center"><code>Ctrl+/</code></td><td align="center">Toggle line comment</td></tr>
+    <tr><td align="center"><code>Ctrl+B</code> / <code>Ctrl+J</code></td><td align="center">Toggle sidebar / bottom panel</td></tr>
+    <tr><td align="center"><code>Ctrl+=</code> / <code>Ctrl+-</code> / <code>Ctrl+0</code></td><td align="center">Zoom editor in / out / reset</td></tr>
+  </tbody>
+</table>
+
+</div>
 
 ---
 

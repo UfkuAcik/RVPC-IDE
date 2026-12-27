@@ -1051,12 +1051,11 @@ class MainWindow(QMainWindow):
             "<ul>"
             "<li><b>WCH-LinkE SWDIO</b> → <b>RVPC PGM (PD1)</b></li>"
             "<li><b>WCH-LinkE GND</b> → <b>RVPC GND</b></li>"
-            "<li><b>Power</b>: Use a 5V DC barrel adapter <i>OR</i> WCH-LinkE 5V pin (not both simultaneously).</li>"
+            "<li><b>Power</b>: Always power the RVPC via its <b>5V DC barrel jack (PWR_JACK1)</b>.</li>"
             "<li><b>Mode</b>: WCH-LinkE must be in <b>RISC-V mode (1A86:8010)</b>.</li>"
             "<li><b>Windows driver</b>: Bind <b>WinUSB</b> on Interface 0 using Zadig.</li>"
             "<li><b>Linux permissions</b>: Run <code>./GUI-IDE/setup-linux.sh</code> to install udev rules "
             "(<code>99-wch-link.rules</code>).</li>"
-            "<li><b>Important</b>: Unplug any PS/2 keyboard while flashing (PD1 is shared).</li>"
             "</ul>",
         )
 
