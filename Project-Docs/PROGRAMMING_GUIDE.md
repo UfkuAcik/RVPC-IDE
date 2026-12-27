@@ -10,19 +10,13 @@ You will need the **Olimex RVPC board** and a **WCH-LinkE** programmer/debugger.
 
 ### Pin Connections
 
+![WCH-LinkE to Olimex RVPC Wiring Diagram](../Screenshots/wch-linke-rvpc-wiring.svg)
+
 | WCH-LinkE | Olimex RVPC | Notes |
 |---|---|---|
 | `SWDIO` | `PGM` (`PD1`) | Single-wire debug/programming line (SDI) |
 | `GND` | `GND` | Common ground reference (required) |
 | `5V` *(optional)* | `PWR_JACK1` (`5V DC`) | **Only** if no external 5V barrel adapter is connected |
-
-```text
-[PC USB Port 1] ---> (USB to 5V Barrel Adapter) ---> [ Olimex RVPC (CH32V003) ]
-                                                        |         |
-                                                      (GND)   (PGM / PD1)
-                                                        |         |
-[PC USB Port 2] ---> (USB Cable) ------------------> [ WCH-LinkE ]
-```
 
 > **Important Warnings**
 > - **Unplug your PS/2 keyboard** while programming — the `PGM` (`PD1`) pin is shared with the keyboard interface.

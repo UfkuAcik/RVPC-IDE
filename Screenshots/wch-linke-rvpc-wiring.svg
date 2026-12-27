@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" font-family="'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+  <!-- Outer container -->
+  <rect x="2" y="2" width="896" height="386" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+
+  <!-- Diagram title -->
+  <text x="450" y="34" text-anchor="middle" fill="#e6edf3" font-size="16" font-weight="700" letter-spacing="0.4">WCH-LinkE ↔ Olimex RVPC Wiring Diagram</text>
+
+  <!-- ==================== LEFT CARD: WCH-LinkE ==================== -->
+  <!-- USB-A stub -->
+  <rect x="44" y="128" width="40" height="72" rx="6" fill="#21262d" stroke="#484f58" stroke-width="1.5"/>
+  <text x="64" y="169" text-anchor="middle" fill="#8b949e" font-size="12" font-weight="600">USB</text>
+
+  <!-- WCH-LinkE body -->
+  <rect x="82" y="62" width="230" height="214" rx="14" fill="#16202e" stroke="#3b4c63" stroke-width="2"/>
+  <text x="197" y="92" text-anchor="middle" fill="#f0f6fc" font-size="16" font-weight="700">WCH-LinkE</text>
+  <text x="197" y="111" text-anchor="middle" fill="#7ee787" font-size="11.5" font-weight="600">RISC-V Mode • 1A86:8010</text>
+
+  <!-- ModeS tactile button -->
+  <circle cx="136" cy="182" r="20" fill="#212a36" stroke="#6e7681" stroke-width="1.8"/>
+  <circle cx="136" cy="182" r="10" fill="#3a4452" stroke="#8b949e" stroke-width="1.2"/>
+  <text x="136" y="218" text-anchor="middle" fill="#8b949e" font-size="11.5" font-weight="600">ModeS</text>
+  <text x="136" y="232" text-anchor="middle" fill="#6e7681" font-size="9.5">(hold on plug)</text>
+
+  <!-- 5-pin header box -->
+  <rect x="278" y="126" width="24" height="134" rx="5" fill="#1d2633" stroke="#485a73" stroke-width="1.4"/>
+
+  <!-- Pins: SWCLK (144), SWDIO (170), GND (196), 3V3 (222), 5V (248) -->
+  <text x="270" y="148" text-anchor="end" fill="#6e7681" font-size="11.5" font-weight="500">SWCLK</text>
+  <rect x="284" y="138" width="12" height="12" rx="2" fill="#30363d" stroke="#6e7681" stroke-width="1.2"/>
+
+  <text x="270" y="174" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="700">SWDIO</text>
+  <rect x="284" y="164" width="12" height="12" rx="2" fill="#58a6ff" stroke="#a5d6ff" stroke-width="1.2"/>
+
+  <text x="270" y="200" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="700">GND</text>
+  <rect x="284" y="190" width="12" height="12" rx="2" fill="#e6edf3" stroke="#ffffff" stroke-width="1.2"/>
+
+  <text x="270" y="226" text-anchor="end" fill="#6e7681" font-size="11.5" font-weight="500">3V3</text>
+  <rect x="284" y="216" width="12" height="12" rx="2" fill="#30363d" stroke="#6e7681" stroke-width="1.2"/>
+
+  <text x="270" y="252" text-anchor="end" fill="#f0b429" font-size="11.5" font-weight="700">5V</text>
+  <rect x="284" y="242" width="12" height="12" rx="2" fill="#f0b429" stroke="#ffe08a" stroke-width="1.2"/>
+
+  <!-- ==================== RIGHT CARD: Olimex RVPC ==================== -->
+  <!-- VGA DB-15 stub -->
+  <rect x="816" y="128" width="40" height="72" rx="6" fill="#1f3b6e" stroke="#4473c5" stroke-width="1.5"/>
+  <text x="836" y="169" text-anchor="middle" fill="#c9d1d9" font-size="11.5" font-weight="700">VGA</text>
+
+  <!-- RVPC body -->
+  <rect x="588" y="62" width="230" height="214" rx="14" fill="#2a161a" stroke="#663740" stroke-width="2"/>
+  <text x="703" y="92" text-anchor="middle" fill="#f0f6fc" font-size="16" font-weight="700">Olimex RVPC</text>
+  <text x="703" y="111" text-anchor="middle" fill="#ffa198" font-size="11.5" font-weight="600">5V System • CH32V003</text>
+
+  <!-- PGM/DBG1 label & 2-pin header -->
+  <text x="600" y="144" text-anchor="start" fill="#c9d1d9" font-size="10.5" font-weight="600">PGM/DBG1</text>
+  <rect x="600" y="152" width="24" height="62" rx="5" fill="#1c1114" stroke="#6e454d" stroke-width="1.4"/>
+
+  <rect x="606" y="164" width="12" height="12" rx="2" fill="#58a6ff" stroke="#a5d6ff" stroke-width="1.2"/>
+  <text x="632" y="174" text-anchor="start" fill="#e6edf3" font-size="11.5" font-weight="700">PGM</text>
+
+  <circle cx="612" cy="196" r="6" fill="#e6edf3" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="632" y="200" text-anchor="start" fill="#e6edf3" font-size="11.5" font-weight="700">GND</text>
+
+  <!-- CH32V003 IC chip -->
+  <rect x="702" y="158" width="90" height="48" rx="6" fill="#11161d" stroke="#586372" stroke-width="1.5"/>
+  <!-- IC legs -->
+  <line x1="714" y1="152" x2="714" y2="158" stroke="#8b949e" stroke-width="2"/>
+  <line x1="732" y1="152" x2="732" y2="158" stroke="#8b949e" stroke-width="2"/>
+  <line x1="750" y1="152" x2="750" y2="158" stroke="#8b949e" stroke-width="2"/>
+  <line x1="768" y1="152" x2="768" y2="158" stroke="#8b949e" stroke-width="2"/>
+  <line x1="714" y1="206" x2="714" y2="212" stroke="#8b949e" stroke-width="2"/>
+  <line x1="732" y1="206" x2="732" y2="212" stroke="#8b949e" stroke-width="2"/>
+  <line x1="750" y1="206" x2="750" y2="212" stroke="#8b949e" stroke-width="2"/>
+  <line x1="768" y1="206" x2="768" y2="212" stroke="#8b949e" stroke-width="2"/>
+  <text x="747" y="180" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="700">CH32V003</text>
+  <text x="747" y="195" text-anchor="middle" fill="#8b949e" font-size="9.5">RISC-V • 48MHz</text>
+
+  <!-- PWR_JACK1 -->
+  <text x="698" y="252" text-anchor="end" fill="#c9d1d9" font-size="10.5" font-weight="600">PWR_JACK1</text>
+  <rect x="708" y="232" width="90" height="32" rx="6" fill="#21262d" stroke="#586372" stroke-width="1.5"/>
+  <text x="753" y="252" text-anchor="middle" fill="#f0b429" font-size="11.5" font-weight="700">5V DC</text>
+
+  <!-- ==================== WIRES ==================== -->
+  <!-- SWDIO -> PGM (PD1) -->
+  <line x1="296" y1="170" x2="606" y2="170" stroke="#58a6ff" stroke-width="3" stroke-linecap="round"/>
+  <text x="450" y="160" text-anchor="middle" fill="#79c0ff" font-size="12.5" font-weight="600">SWDIO → PGM (PD1)</text>
+
+  <!-- GND -> GND -->
+  <line x1="296" y1="196" x2="606" y2="196" stroke="#e6edf3" stroke-width="3" stroke-linecap="round"/>
+  <text x="450" y="216" text-anchor="middle" fill="#c9d1d9" font-size="12" font-weight="500">Common Ground (GND)</text>
+
+  <!-- Optional 5V dashed wire -->
+  <path d="M 296 248 L 368 248 Q 388 248 388 268 L 388 286 Q 388 306 408 306 L 733 306 Q 753 306 753 286 L 753 264"
+        fill="none" stroke="#f0b429" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <text x="568" y="325" text-anchor="middle" fill="#f0b429" font-size="11.5" font-weight="600">Optional 5V (only if external 5V barrel adapter is NOT connected)</text>
+
+  <!-- ==================== FOOTER WARNING BAR ==================== -->
+  <rect x="44" y="342" width="812" height="32" rx="8" fill="#2d1f0a" stroke="#9e6a03" stroke-width="1.2"/>
+  <text x="450" y="362" text-anchor="middle" fill="#f2cc60" font-size="11.5" font-weight="600">⚠  Unplug PS/2 keyboard while flashing (PD1 is shared)   •   Never connect both 5V DC adapter and WCH-LinkE 5V at the same time</text>
+</svg>

@@ -15,12 +15,47 @@ Programming the Olimex RVPC inside **VS Code** quickly becomes frustrating:
 **Just clone and run:** on first launch, **`Run-IDE.bat`** (Windows) or **`./run-ide.sh`** (Linux) **automatically creates an isolated `.venv` and installs every required library (`PySide6`, `pyserial`, `PlatformIO`, and the `CH32V` platform)** with zero manual `pip` juggling.
 
 ## Table of Contents
+- [Hardware & Wiring](#-hardware--wiring)
 - [Screenshots](#-screenshots)
 - [Features](#-features)
 - [Keyboard Shortcuts](#-keyboard-shortcuts)
 - [Quick Start (Clone & Run)](#-quick-start)
 - [Documentation](#-documentation)
 - [Licenses & Dependencies](#️-licenses--dependencies)
+
+---
+
+## 🔌 Hardware & Wiring
+
+<table>
+  <tr>
+    <td width="270" align="center">
+      <img src="./Screenshots/olimex-rvpc-board.jpg" width="240" alt="Olimex RVPC Board" /><br/>
+      <sub><b>Olimex RVPC (CH32V003)</b><br/>Photo: Olimex Ltd (CC BY-SA 4.0)</sub>
+    </td>
+    <td>
+      <b>Target Board Specs</b>
+      <ul>
+        <li><b>MCU:</b> WCH CH32V003 (32-bit RISC-V, 48 MHz)</li>
+        <li><b>Memory:</b> 16 KB Flash • 2 KB SRAM</li>
+        <li><b>Outputs:</b> VGA (DB-15), Piezo Buzzer (<code>PC4</code>)</li>
+        <li><b>Input:</b> PS/2 Keyboard (shares <code>PD1</code> with <code>PGM</code>)</li>
+        <li><b>Power:</b> 5V DC Only (<code>PWR_JACK1</code>)</li>
+        <li><b>Programmer:</b> WCH-LinkE in <b>RISC-V mode</b> (<code>1A86:8010</code>)</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+![WCH-LinkE to Olimex RVPC Wiring Diagram](./Screenshots/wch-linke-rvpc-wiring.svg)
+
+| WCH-LinkE Pin | Olimex RVPC Pin | Required? | Notes |
+|---|---|---|---|
+| **`SWDIO`** | **`PGM`** (`PD1`) | ✅ Yes | Single-wire debug/programming (SDI) |
+| **`GND`** | **`GND`** | ✅ Yes | Common ground reference |
+| **`5V`** | **`PWR_JACK1`** (`5V DC`) | Optional | **Only** if no external 5V DC adapter is plugged in |
+
+> **Before flashing:** Unplug the **PS/2 keyboard** (`PD1` is shared with `PGM`), keep the WCH-LinkE in **RISC-V mode (`1A86:8010`)**, and **never double-power** the board from both a 5V DC adapter and the WCH-LinkE `5V` pin.
 
 ---
 
