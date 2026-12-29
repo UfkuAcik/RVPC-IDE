@@ -104,7 +104,7 @@ sudo usermod -aG dialout,plugdev "$USER"
 | VGA Data | `PC2` | SPI/timer video output |
 | VGA HSYNC | `PC1` | Horizontal sync |
 | VGA VSYNC | `PA1` | Vertical sync (requires `RCC_HSEConfig(RCC_HSE_OFF)` & `GPIO_Remap_PA1_2` disabled) |
-| PS/2 Clock / Data | `PD1` / `PC0` *(check schematic)* | See `Olimex-Docs/RVPC_Rev_B.pdf` |
+| PS/2 Clock / Data | `PD1` / `PA2` | See `Olimex-Docs/RVPC_Rev_B.pdf` |
 
 ### Basic WCH SDK Helpers
 - `Delay_Ms(100);` — Delay for 100 milliseconds *(call `Delay_Init();` first)*.

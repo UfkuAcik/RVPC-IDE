@@ -156,7 +156,7 @@ class WorkspaceExplorer(QWidget):
         if os.path.isfile(os.path.join(norm, "platformio.ini")):
             self.add_project(norm, expand=True, emit_signal=False)
         else:
-            found = discover_projects(norm, max_depth=2)
+            found = discover_projects(norm, max_depth=3)
             if found:
                 for i, proj in enumerate(found):
                     self.add_project(proj, expand=(i == 0), emit_signal=False)

@@ -40,6 +40,37 @@ def safe_parent_dir_for_new_project(current_dir: str, fallback_dir: str = "") ->
     return os.getcwd()
 
 TEMPLATES: Dict[str, Dict[str, str]] = {
+    "rvpc_hal": {
+        "label": "RVPC HAL App (VGA 640x480 + PS/2 + Buzzer)",
+        "desc": "Clean-room rvpc_hal project (zero-jitter 640x480@60Hz VGA, PS/2 Set-2 keyboard, non-blocking buzzer).",
+        "main_c": """#include <rvpc_hal.h>
+
+int main(void) {
+    rvpc_hal_init();
+
+    rvpc_vga_clear(' ');
+    rvpc_vga_draw_box(0, 0, RVPC_VGA_ROWS, RVPC_VGA_COLS);
+    rvpc_vga_puts(1, 2, "RVPC HAL READY");
+    rvpc_vga_puts(3, 2, "PRESS ANY PS/2 KEY...");
+
+    while (1) {
+        rvpc_buzzer_update();
+
+        rvpc_key_event_t evt;
+        while (rvpc_ps2_poll(&evt)) {
+            if (evt.pressed) {
+                uint16_t freq = rvpc_buzzer_key_freq(evt.scancode, evt.ascii);
+                rvpc_buzzer_tone(freq, 60);
+                rvpc_vga_printf(5, 2, "SC:%02X KEY:%c %4uHz  ",
+                                (uint32_t)evt.scancode,
+                                (evt.ascii >= 0x20 && evt.ascii <= 0x7E) ? evt.ascii : '.',
+                                (uint32_t)freq);
+            }
+        }
+    }
+}
+""",
+    },
     "blank": {
         "label": "Blank CH32V003 (Minimal)",
         "desc": "Minimal noneos-sdk project with clock, delay, and interrupt stubs.",
@@ -212,6 +243,25 @@ def generate_project(
     src_dir = proj_dir / "src"
     src_dir.mkdir(parents=True, exist_ok=False)
 
+    hal_extra = ""
+    if template_key == "rvpc_hal":
+        for rel in ("../hal", "../../hal"):
+            cand = (proj_dir / rel / "rvpc_hal" / "library.json").resolve()
+            if cand.is_file():
+                hal_extra = (
+                    f"lib_extra_dirs = {rel}\n"
+                    "lib_deps = rvpc_hal\n"
+                    "lib_archive = no\n"
+                )
+                break
+        if not hal_extra:
+            hal_extra = (
+                "; Point this to the folder containing rvpc_hal:\n"
+                "lib_extra_dirs = ../../hal\n"
+                "lib_deps = rvpc_hal\n"
+                "lib_archive = no\n"
+            )
+
     ini_content = (
         "; PlatformIO Project Configuration File for Olimex RVPC (CH32V003)\n\n"
         f"[env:{env_name}]\n"
@@ -219,6 +269,7 @@ def generate_project(
         "board = genericCH32V003J4M6\n"
         "framework = noneos-sdk\n"
         f"upload_protocol = {upload_protocol}\n"
+        f"{hal_extra}"
     )
     (proj_dir / "platformio.ini").write_text(ini_content, encoding="utf-8")
     (src_dir / "main.c").write_text(tpl["main_c"], encoding="utf-8")
